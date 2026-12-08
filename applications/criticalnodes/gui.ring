@@ -804,10 +804,17 @@ class MainWindow
         if nY > gNet.oSettings.nHeight  nY = gNet.oSettings.nHeight ok
         gNet.aNodes[nSel].nX = nX
         gNet.aNodes[nSel].nY = nY
-        analyzeAll()
+        # while dragging: only links + repaint; the full analysis waits for mouse up
+        gNet.refreshLinks()
+        paintNetwork()
 
     func canvasRelease
-        lDrag = false
+        if lDrag
+            lDrag = false
+            oLblStatus.setText("Analyzing...")
+            gApp.processEvents()
+            analyzeAll()
+        ok
 
     # ===============================================================
     # files

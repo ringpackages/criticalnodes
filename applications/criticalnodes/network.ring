@@ -73,6 +73,7 @@ class Network
 
     aNodes   = []
     oSettings = 0
+    aAdj     = []      # adjacency lists of the links (built by buildAdjacency)
 
     # The Network owns its settings: a Ring object stored from a parameter
     # would be a copy, and changes made elsewhere would never reach it.
@@ -179,6 +180,28 @@ class Network
             next
         next
 
+    # fast update used while a node is dragged: only the links (1-hop lists),
+    # connected flag and degree - critical flags keep their old values
+    func refreshLinks
+        nMax = len(aNodes)
+        for x = 1 to nMax
+            aNodes[x].aHop1 = []
+            aNodes[x].nDegree = 0
+            aNodes[x].cConnected = "No"
+        next
+        for x = 1 to nMax
+            for t = 1 to nMax
+                if t != x
+                    nDist = sqrt( pow(aNodes[t].nX - aNodes[x].nX, 2) + pow(aNodes[t].nY - aNodes[x].nY, 2) )
+                    if nDist <= aNodes[x].nRange
+                        aNodes[x].cConnected = "Yes"
+                        aNodes[x].nDegree++
+                        add(aNodes[x].aHop1, t)
+                    ok
+                ok
+            next
+        next
+
     # all links as [a,b] with b > a  (original GetAllConnections)
     func getAllConnections
         aConnections = []
@@ -230,37 +253,53 @@ class Network
     # Returns the list of nodes reached.
     # ---------------------------------------------------------------
 
+    # neighbors of every node, built from the links (call before checkNodes)
+    func buildAdjacency aConnections
+        nMax = len(aNodes)
+        aAdj = list(nMax)
+        for x = 1 to nMax
+            aAdj[x] = []
+        next
+        for aConn in aConnections
+            add(aAdj[aConn[1]], aConn[2])
+            add(aAdj[aConn[2]], aConn[1])
+        next
+
+    # nodes reached (flood fill) from the first usable link, ignoring nSkip.
+    # With aSub, only links between nodes of aSub are usable.
     func checkNodes aConnections, nSkip, aSub
-        aActive = []
+        nMax = len(aNodes)
         lSub = isList(aSub)
-        lCont = true
-        while lCont
-            lCont = false
-            for y = 1 to len(aConnections)
-                nA = aConnections[y][1]
-                nB = aConnections[y][2]
-                if nA = nSkip or nB = nSkip
-                    loop
+        aAllowed = list(nMax)
+        if lSub
+            for n in aSub
+                aAllowed[n] = 1
+            next
+        ok
+        nStart = 0
+        for aConn in aConnections
+            nA = aConn[1]
+            nB = aConn[2]
+            if nA != nSkip and nB != nSkip
+                if not lSub or (aAllowed[nA] = 1 and aAllowed[nB] = 1)
+                    nStart = nA
+                    exit
                 ok
-                if lSub
-                    if find(aSub, nA) = 0 or find(aSub, nB) = 0
-                        loop
-                    ok
-                ok
-                if len(aActive) = 0
-                    aActive + nA
-                    aActive + nB
-                    lCont = true
-                else
-                    lFoundA = find(aActive, nA) > 0
-                    lFoundB = find(aActive, nB) > 0
-                    if lFoundA and not lFoundB
-                        aActive + nB
-                        lCont = true
-                    ok
-                    if lFoundB and not lFoundA
-                        aActive + nA
-                        lCont = true
+            ok
+        next
+        if nStart = 0  return [] ok
+        aSeen = list(nMax)
+        aSeen[nStart] = 1
+        aActive = [nStart]
+        nPos = 1
+        while nPos <= len(aActive)
+            nCur = aActive[nPos]
+            nPos++
+            for nNext in aAdj[nCur]
+                if nNext != nSkip and aSeen[nNext] = 0
+                    if not lSub or aAllowed[nNext] = 1
+                        aSeen[nNext] = 1
+                        aActive + nNext
                     ok
                 ok
             next
@@ -276,6 +315,7 @@ class Network
         nMax = len(aNodes)
         if nMax = 0  return ok
         aConnections = getAllConnections()
+        buildAdjacency(aConnections)
         nConnectedNodes = 0
         for oNode in aNodes
             if oNode.nDegree > 0
@@ -298,6 +338,7 @@ class Network
         nMax = len(aNodes)
         if nMax = 0  return ok
         aConnections = getAllConnections()
+        buildAdjacency(aConnections)
         for x = 1 to nMax
             aSub = aNodes[x].aHop1
             nSubCount = len(aSub)
@@ -324,6 +365,7 @@ class Network
         nMax = len(aNodes)
         if nMax = 0  return ok
         aConnections = getAllConnections()
+        buildAdjacency(aConnections)
         for x = 1 to nMax
             if nHop = 2
                 aWide = aNodes[x].aHop2

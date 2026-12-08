@@ -68,6 +68,26 @@ func selfTest cDir
     gMain.applySettings()
     see "apply 9 -> 3 nodes: " + gNet.nodeCount() + ", field shows: " + gMain.oNodes.text() + nl
 
+    # invalid input is corrected and reported
+    gMain.oNodes.setText("-4")
+    gMain.oWidth.setText("20")
+    gMain.oRange.setText("abc")
+    gMain.applySettings()
+    see "after bad input: nodes=" + gNet.nodeCount() + " width=" + gNet.oSettings.nWidth + " range=" + gNet.oSettings.nRange + nl
+    see "status: " + gMain.oLblStatus.text() + nl
+    gMain.oNodes.setText("5000")
+    gMain.oRange.setText("100")
+    gMain.oWidth.setText("1000")
+    gMain.applySettings()
+    see "nodes for 5000: " + gNet.nodeCount() + " (expected 100)" + nl
+    gMain.oNodes.setText("5.7")
+    gMain.applySettings()
+    see "nodes for 5.7: " + gNet.nodeCount() + " (expected 5)" + nl
+    gMain.editCell(2, 2, "-30")
+    see "node 2 X typed -30: " + gNet.aNodes[2].nX + " (expected 0)" + nl
+    gMain.oNodes.setText("3")
+    gMain.applySettings()
+
     # a known network : the 7 node sample
     gNet.loadFromTXT(currentdir() + "/Networks/net1.txt")
     gMain.syncFields()

@@ -29,6 +29,8 @@ class MainWindow
     nSel = 0                   # selected node (0 = none)
     lBusy = false              # true while the table is filled by code
     lDrag = false              # true while a node is dragged on the canvas
+    aNotes = []                # corrections made to typed values (see readFields)
+    cNotice = ""               # the same notes as text, shown once in the status bar
 
     aHeader = ["ID","X","Y","Range","Connected","Degree","Critical","1-Hop","2-Hop","3-Hop"]
 
@@ -430,7 +432,12 @@ class MainWindow
         nLinks = len(gNet.getAllConnections())
         oLblStatus.setText("" + gNet.nodeCount() + " nodes   |   " + nLinks + " links   |   " +
                            gNet.oSettings.nWidth + " x " + gNet.oSettings.nHeight + " area   |   range " +
-                           gNet.oSettings.nRange)
+                           gNet.oSettings.nRange + cNoticeText())
+        cNotice = ""
+
+    func cNoticeText
+        if cNotice = ""  return "" ok
+        return "   |   " + cNotice
 
     # ===============================================================
     # settings panel
@@ -442,17 +449,37 @@ class MainWindow
         oNodes.setText("" + gNet.nodeCount())
         oRange.setText("" + gNet.oSettings.nRange)
 
+    # reads the four fields and keeps them inside sane limits;
+    # every value that had to be corrected is reported in the status bar
     func readFields
-        nW = toNum(oWidth.text())
-        nH = toNum(oHeight.text())
-        nN = toNum(oNodes.text())
-        nR = toNum(oRange.text())
-        if nW < 200  nW = 200 ok
-        if nH < 150  nH = 150 ok
-        if nN < 1    nN = 1   ok
-        if nN > 300  nN = 300 ok
-        if nR < 1    nR = 1   ok
+        aNotes = []
+        nW = clampValue(toNum(oWidth.text()),  200, 5000, "Width")
+        nH = clampValue(toNum(oHeight.text()), 150, 5000, "Height")
+        nN = clampValue(floor(toNum(oNodes.text())), 1, 100, "Number of nodes")
+        nR = clampValue(toNum(oRange.text()),    1, 5000, "Transmission range")
+        showNotes()
         return [nW, nH, nN, nR]
+
+    # returns nValue inside nMin..nMax and remembers a note when it was changed
+    func clampValue nValue, nMin, nMax, cName
+        if nValue < nMin
+            aNotes + (cName + " set to " + nMin + " (minimum)")
+            return nMin
+        ok
+        if nValue > nMax
+            aNotes + (cName + " set to " + nMax + " (maximum)")
+            return nMax
+        ok
+        return nValue
+
+    # the notes of the last correction are shown at the end of the status bar text
+    func showNotes
+        cNotice = ""
+        for x = 1 to len(aNotes)
+            if x > 1  cNotice += ";  " ok
+            cNotice += aNotes[x]
+        next
+        aNotes = []
 
     func generate
         aValues = readFields()
@@ -577,9 +604,12 @@ class MainWindow
         if lBusy  return ok
         nRow = oGrid.currentRow() + 1
         if nRow > 0 and nRow <= gNet.nodeCount()
-            gNet.aNodes[nRow].nX     = toNum(oGrid.item(nRow-1, 1).text())
-            gNet.aNodes[nRow].nY     = toNum(oGrid.item(nRow-1, 2).text())
-            gNet.aNodes[nRow].nRange = toNum(oGrid.item(nRow-1, 3).text())
+            aNotes = []
+            cNode = "Node " + nRow + " "
+            gNet.aNodes[nRow].nX     = clampValue(toNum(oGrid.item(nRow-1, 1).text()), 0, 5000, cNode + "X")
+            gNet.aNodes[nRow].nY     = clampValue(toNum(oGrid.item(nRow-1, 2).text()), 0, 5000, cNode + "Y")
+            gNet.aNodes[nRow].nRange = clampValue(toNum(oGrid.item(nRow-1, 3).text()), 1, 5000, cNode + "range")
+            showNotes()
             nSel = nRow
             analyzeAll()
         ok

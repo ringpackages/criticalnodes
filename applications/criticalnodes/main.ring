@@ -1,8 +1,5 @@
 /*
-    Critical Nodes Application  (Ring + RingQt) - dashboard design
-
-    Converted from the PWCT / Harbour (MiniGUI) program NETAPP.PRG
-    Original author : Mahmoud Samir Fayed
+    Critical Nodes Application - Using RingQt 
 
     Run:   ring main.ring        (from this folder, the files are loaded relative to it)
     RingPM: ringpm install criticalnodes ,  ringpm run criticalnodes

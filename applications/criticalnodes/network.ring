@@ -1,8 +1,5 @@
 /*
-    Critical Nodes Application - network model and algorithms (no GUI code here)
-
-    Ring port of the PWCT/Harbour program NETAPP.PRG
-    Original: Mahmoud Samir Fayed, developed using PWCT.
+    Critical Nodes Application - Using RingQt 
 
     A node is "critical" when removing it splits the network. Three local
     approximations are compared with the global (exact) answer:

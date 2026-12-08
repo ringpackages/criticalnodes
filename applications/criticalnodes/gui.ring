@@ -1,21 +1,5 @@
 /*
-    Critical Nodes Application - RingQt user interface (dashboard design)
-
-    One window:
-      header      : logo, title, Open / Save / Export / About
-      left        : network settings + details of the selected node
-      center      : interactive network view (click or drag nodes) + tables
-      right       : summary numbers, per-method breakdown and accuracy
-      status bar  : summary text, date and clock
-
-    Ring notes that shaped this file:
-      * GUI event strings run in the global scope, so the window controller is
-        a global (gMain). A global must not share its name with an attribute
-        of a class, hence the "g" prefix.
-      * "oObj = aList[x]" copies a Ring object, so nodes are always changed
-        through gNet.aNodes[x].attribute.
-      * Functions and colors live in helpers.ring (statements, functions,
-        then classes is the order Ring needs inside a file).
+    Critical Nodes Application - Using RingQt 
 */
 
 class MainWindow

@@ -1,6 +1,5 @@
 /*
-    Theme, colors and small widget helpers for the Critical Nodes UI.
-    Order in this file: statements, then functions (Ring rule).
+    Critical Nodes Application - Using RingQt 
 */
 
 # ---- palette (also used by the network painter) -----------------------

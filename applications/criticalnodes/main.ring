@@ -59,6 +59,15 @@ func selfTest cDir
     gMain.generate()
     see "nodes after generate: " + gNet.nodeCount() + " (expected 6)" + nl
 
+    # Apply settings with a bigger and then a smaller count: nodes are added / removed
+    nX2 = gNet.aNodes[2].nX
+    gMain.oNodes.setText("9")
+    gMain.applySettings()
+    see "apply 6 -> 9 nodes: " + gNet.nodeCount() + ", node 2 kept: " + (gNet.aNodes[2].nX = nX2) + nl
+    gMain.oNodes.setText("3")
+    gMain.applySettings()
+    see "apply 9 -> 3 nodes: " + gNet.nodeCount() + ", field shows: " + gMain.oNodes.text() + nl
+
     # a known network : the 7 node sample
     gNet.loadFromTXT(currentdir() + "/Networks/net1.txt")
     gMain.syncFields()

@@ -82,6 +82,18 @@ for cFile in ["net1.txt","EXNET1.txt","complex1.txt","complex2.txt","complex3.tx
     check("global critical matches brute force: " + cFile, bOk)
 next
 
+# --- resizeNodes : keeps the existing nodes, IDs stay 1..N ---
+srandom(5)
+oNet.randomLayout(6, 600, 350, 100)
+nX3 = oNet.aNodes[3].nX
+oNet.resizeNodes(9, 600, 350, 100)
+check("grow keeps nodes and adds new", oNet.nodeCount() = 9 and oNet.aNodes[3].nX = nX3 and oNet.aNodes[9].nID = 9)
+oNet.resizeNodes(4, 600, 350, 100)
+check("shrink removes from the end", oNet.nodeCount() = 4 and oNet.aNodes[3].nX = nX3 and oNet.aNodes[4].nID = 4)
+check("settings follow the node count", oNet.oSettings.nNodes = 4)
+oNet.analyze()
+check("analysis works after resize", oNet.nodeCount() = 4)
+
 see nl + "Failures: " + nFail + nl
 
 func check cName, bOk

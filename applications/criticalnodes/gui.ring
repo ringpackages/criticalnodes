@@ -182,7 +182,7 @@ class MainWindow
         oLay.addLayout(oForm)
 
         oLay.addWidget(makeButton(aCard[1], "Generate random network", "primary", "gMain.generate()"))
-        oLay.addWidget(makeButton(aCard[1], "Apply area and range", "", "gMain.applySettings()"))
+        oLay.addWidget(makeButton(aCard[1], "Apply settings", "", "gMain.applySettings()"))
 
         # --- selected node ---
         oLay.addSpacing(10)
@@ -461,7 +461,8 @@ class MainWindow
         nSel = 1
         analyzeAll()
 
-    # keeps the nodes, changes the area and every node's range
+    # keeps the nodes: changes the area and every node's range, and adds or
+    # removes nodes (new ones at free random places, extra ones from the end)
     func applySettings
         aValues = readFields()
         gNet.oSettings.nWidth  = aValues[1]
@@ -470,6 +471,7 @@ class MainWindow
         for x = 1 to gNet.nodeCount()
             gNet.aNodes[x].nRange = aValues[4]
         next
+        gNet.resizeNodes(aValues[3], aValues[1], aValues[2], aValues[4])
         syncFields()
         analyzeAll()
 

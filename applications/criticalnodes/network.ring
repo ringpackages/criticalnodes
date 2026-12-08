@@ -105,31 +105,49 @@ class Network
     # new random network: nodes keep a minimum distance from each other
     func randomLayout nNodes, nW, nH, nRange
         aNodes = []
-        nMargin = 30
-        nSpanX = nW - 2 * nMargin
-        nSpanY = nH - 2 * nMargin
-        if nSpanX < 1  nSpanX = 1 ok
-        if nSpanY < 1  nSpanY = 1 ok
         for x = 1 to nNodes
-            for nTry = 1 to 300
-                nX = nMargin + random(nSpanX)
-                nY = nMargin + random(nSpanY)
-                lFree = true
-                for t = 1 to len(aNodes)
-                    nDist = sqrt( pow(aNodes[t].nX - nX, 2) + pow(aNodes[t].nY - nY, 2) )
-                    if nDist < 45
-                        lFree = false
-                        exit
-                    ok
-                next
-                if lFree  exit ok
-            next
-            aNodes + new Node(x, nX, nY, nRange)
+            aSpot = freeSpot(nW, nH)
+            aNodes + new Node(x, aSpot[1], aSpot[2], nRange)
         next
         oSettings.nNodes = nNodes
         oSettings.nWidth = nW
         oSettings.nHeight = nH
         oSettings.nRange = nRange
+
+    # a random place inside the area that keeps a distance from the existing nodes
+    # (after 300 tries the last place tried is used)
+    func freeSpot nW, nH
+        nMargin = 30
+        nSpanX = nW - 2 * nMargin
+        nSpanY = nH - 2 * nMargin
+        if nSpanX < 1  nSpanX = 1 ok
+        if nSpanY < 1  nSpanY = 1 ok
+        for nTry = 1 to 300
+            nX = nMargin + random(nSpanX)
+            nY = nMargin + random(nSpanY)
+            lFree = true
+            for t = 1 to len(aNodes)
+                nDist = sqrt( pow(aNodes[t].nX - nX, 2) + pow(aNodes[t].nY - nY, 2) )
+                if nDist < 45
+                    lFree = false
+                    exit
+                ok
+            next
+            if lFree  exit ok
+        next
+        return [nX, nY]
+
+    # change the number of nodes and keep the others where they are:
+    # new nodes get the next IDs and a free random place, extra nodes are removed from the end
+    func resizeNodes nNodes, nW, nH, nRange
+        while len(aNodes) > nNodes
+            del(aNodes, len(aNodes))
+        end
+        while len(aNodes) < nNodes
+            aSpot = freeSpot(nW, nH)
+            aNodes + new Node(len(aNodes) + 1, aSpot[1], aSpot[2], nRange)
+        end
+        oSettings.nNodes = nNodes
 
     # replace all nodes with a list of [x,y,range] and renumber them
     func setNodes aXYR

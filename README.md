@@ -5,7 +5,10 @@ Critical Nodes: a wireless-network analysis application written in the Ring prog
 It finds the nodes whose removal splits the network (critical nodes) and compares the
 exact global result with the 1-hop, 2-hop and 3-hop local rules.
 
-![Critical Nodes](images/critialnodes.png)
+![Critical Nodes - Shot1](images/critialnodes.png)
+
+![Critical Nodes - Shot2](images/critialnodes2.png)
+
 
 ## Install
 

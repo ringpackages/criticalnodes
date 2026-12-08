@@ -6,7 +6,7 @@ exact global result with the 1-hop, 2-hop and 3-hop local rules.
 
 Converted from the PWCT / Harbour program NETAPP.PRG by Mahmoud Samir Fayed.
 
-![screenshot](applications/criticalnodes/docs/screenshot.png)
+![Critical Nodes](images/critialnodes.png)
 
 ## Install and run
 

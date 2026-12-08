@@ -1,10 +1,8 @@
-# CriticalNodes (RingPM package)
+# Critical Nodes Application
 
 Critical Nodes: a wireless-network analysis application for Ring (RingQt).
 It finds the nodes whose removal splits the network (critical nodes) and compares the
 exact global result with the 1-hop, 2-hop and 3-hop local rules.
-
-Converted from the PWCT / Harbour program NETAPP.PRG by Mahmoud Samir Fayed.
 
 ![Critical Nodes](images/critialnodes.png)
 

@@ -6,15 +6,14 @@ exact global result with the 1-hop, 2-hop and 3-hop local rules.
 
 ![Critical Nodes](images/critialnodes.png)
 
-## Install and run
+## Install
 
-    ringpm install criticalnodes
+    ringpm install criticalnodes from ringpackages
+
+## Run
+
     ringpm run criticalnodes
 
-The application is installed in `ring/applications/criticalnodes`. It can also be started with:
-
-    cd ring/applications/criticalnodes
-    ring main.ring
 
 Dependencies (installed by RingPM): `stdlib`, `ringzip`, `ringqt`, `dbflib`, `xlsxlib`.
 

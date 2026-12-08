@@ -1,5 +1,5 @@
 # Installing the package = extracting one zip file into the Ring folder (faster than copying many files)
-#	applications/criticalnodes/		the application, its libraries (DBFLib, XLSXLib), samples and tests
+#	applications/criticalnodes/		the application, the sample networks and the tests
 load "stdlibcore.ring"
 load "ziplib.ring"
 

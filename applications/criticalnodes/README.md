@@ -30,10 +30,8 @@ Redesigned version of the Ring/RingQt conversion of the PWCT + Harbour program
 |---|---|
 | `main.ring` | entry point, demo network, visual self test |
 | `network.ring` | model and algorithms - no GUI |
-| `dbflib/` | DBFLib (DBF/FPT reader/writer, copied from the Ring packages) |
 | `helpers.ring` | colors, style sheet, widget helper functions |
 | `gui.ring` | `MainWindow` and `AboutDialog` |
-| `xlsxlib/` | copy of Ring's `xlsxlib` (Excel export) |
 | `Networks/` | sample networks from the original project |
 | `tests/` | `test_core.ring`, `test_excel.ring`, `run_selftest.ps1` |
 
@@ -43,3 +41,7 @@ Redesigned version of the Ring/RingQt conversion of the PWCT + Harbour program
     ring test_core.ring
     ring test_excel.ring
     powershell -File run_selftest.ps1      # opens the app, saves screenshots to ..\shots
+
+## Requirements
+
+RingQt, `dbflib` (DBF files) and `xlsxlib` (Excel export) - RingPM installs them as dependencies of the package.

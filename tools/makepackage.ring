@@ -1,7 +1,7 @@
 # Builds package/criticalnodes.zip : the files of applications/criticalnodes with the paths they have inside the Ring folder.
 #
 # The project is laid out like the Ring folder, so the zip keeps the paths of the repository :
-#	applications/criticalnodes/	the application, DBFLib, XLSXLib, the sample networks, the tests
+#	applications/criticalnodes/	the application, the sample networks, the tests
 # RingPM copies this one zip into ring/package (one file instead of many) and setup.ring extracts it into the Ring folder.
 # Run it again whenever the application changes :
 #     ring tools/makepackage.ring

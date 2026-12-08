@@ -18,13 +18,15 @@ The application is installed in `ring/applications/criticalnodes`. It can also b
     cd ring/applications/criticalnodes
     ring main.ring
 
+Dependencies (installed by RingPM): `stdlib`, `ringzip`, `ringqt`, `dbflib`, `xlsxlib`.
+
 ## How the package works
 
 The project is laid out like the Ring folder, so the package is one zip file:
 
 | Path | Purpose |
 |---|---|
-| `applications/criticalnodes/` | the application (code, DBFLib, XLSXLib, sample networks, tests) |
+| `applications/criticalnodes/` | the application (code, sample networks, tests) |
 | `package/criticalnodes.zip` | everything above, with the paths it has in the Ring folder |
 | `setup.ring` | `ringpm install` runs it: extracts the zip into the Ring folder (faster than copying many files) |
 | `uninstall.ring` | removes `applications/criticalnodes` |

@@ -28,6 +28,16 @@ aPackageInfo = [
 			:name = "ringqt",
 			:version = "1.0",
 			:providerusername = ""
+		],
+		[
+			:name = "dbflib",
+			:version = "1.0",
+			:providerusername = ""
+		],
+		[
+			:name = "xlsxlib",
+			:version = "1.0",
+			:providerusername = ""
 		]
 	],
 	:files = 	[

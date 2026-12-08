@@ -1,6 +1,6 @@
 # Headless tests for the network core (run:  ring tests/test_core.ring)
 load "../network.ring"
-load "../dbflib/dbflib.ring"
+load "dbflib.ring"
 
 nFail = 0
 

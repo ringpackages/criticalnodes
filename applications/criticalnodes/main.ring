@@ -10,9 +10,9 @@
 */
 
 load "guilib.ring"
-load "xlsxlib/xlsxlib.ring"
+load "xlsxlib.ring"
 load "network.ring"
-load "dbflib/dbflib.ring"
+load "dbflib.ring"
 load "helpers.ring"
 load "gui.ring"
 

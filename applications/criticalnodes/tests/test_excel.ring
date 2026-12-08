@@ -1,5 +1,5 @@
 # ring tests/test_excel.ring  (run from the tests folder)
-load "../xlsxlib/xlsxlib.ring"
+load "xlsxlib.ring"
 oBook = new ExcelWriter()
 oBook.addSheet("Sheet1")
 oBook.setCell(1, 1, "Number of nodes")

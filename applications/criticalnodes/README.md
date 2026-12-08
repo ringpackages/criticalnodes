@@ -1,47 +1,6 @@
-# Critical Nodes Application (Ring + RingQt) - dashboard design
+# Critical Nodes Application
 
-Redesigned version of the Ring/RingQt conversion of the PWCT + Harbour program
-`NETAPP.PRG` (Mahmoud Samir Fayed). Same analysis, new single-window interface.
+Critical Nodes: a wireless-network analysis application written in the Ring programming language.
 
-![screenshot](docs/screenshot.png)
-
-## Run
-
-    ring main.ring
-
-## What changed in the UI
-
-* One dashboard window instead of five separate windows
-  * left: network settings (area, nodes, range) and a card for the selected node
-  * center: interactive network view + Nodes / Connections tables
-  * right: summary numbers, breakdown by method and accuracy bars
-* Network view: nodes are colored by kind (critical, intermediate, leaf, isolated),
-  the selected node shows its transmission range and highlighted links.
-  **Click** a node to select it, **drag** it to move it - everything is analyzed again.
-* Everything updates automatically (no separate "Draw Network" step); table cells
-  X, Y and Range are editable.
-* Open / Save menus for `.dbf` and `.txt` networks, Export to Excel (`.xlsx`).
-* "Generate random network" makes a new random layout for the given settings.
-* Modern theme (Segoe UI, slate/blue palette) defined as one Qt style sheet in `helpers.ring`.
-
-## Files
-
-| File | Purpose |
-|---|---|
-| `main.ring` | entry point, demo network, visual self test |
-| `network.ring` | model and algorithms - no GUI |
-| `helpers.ring` | colors, style sheet, widget helper functions |
-| `gui.ring` | `MainWindow` and `AboutDialog` |
-| `Networks/` | sample networks from the original project |
-| `tests/` | `test_core.ring`, `test_excel.ring`, `run_selftest.ps1` |
-
-## Tests
-
-    cd tests
-    ring test_core.ring
-    ring test_excel.ring
-    powershell -File run_selftest.ps1      # opens the app, saves screenshots to ..\shots
-
-## Requirements
-
-RingQt, `dbflib` (DBF files) and `xlsxlib` (Excel export) - RingPM installs them as dependencies of the package.
+It finds the nodes whose removal splits the network (critical nodes) and compares the
+exact global result with the 1-hop, 2-hop and 3-hop local rules.

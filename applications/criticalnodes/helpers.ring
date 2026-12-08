@@ -113,11 +113,13 @@ func makeButton oParent, cText, cName, cEvent
     if cEvent != ""
         oButton.setClickEvent(cEvent)
     ok
+    oButton.setMinimumHeight(36)          # never squeezed by a crowded column
     return oButton
 
 func makeEdit oParent, cText
     oEdit = new qLineEdit(oParent)
     oEdit.setText(cText)
+    oEdit.setMinimumHeight(34)            # never squeezed by a crowded column
     return oEdit
 
 # white rounded panel; returns [frame, vertical layout]
@@ -181,6 +183,18 @@ func uniqueSorted aList, nSelf
         ok
     next
     return sort(aOut)
+
+# like joinList, but long lists are cut after nMax entries: "2, 3, 5 ... +14 more"
+func joinListMax aList, nMax
+    nItems = len(aList)
+    if nItems <= nMax
+        return joinList(aList)
+    ok
+    aShort = []
+    for x = 1 to nMax
+        aShort + aList[x]
+    next
+    return joinList(aShort) + " ... +" + (nItems - nMax) + " more"
 
 func joinList aList
     if len(aList) = 0

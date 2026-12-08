@@ -670,9 +670,13 @@ class MainWindow
         setW("pos", "Position:  (" + gNet.aNodes[nSel].nX + ", " + gNet.aNodes[nSel].nY + ")")
         setW("rng", "Range:  " + gNet.aNodes[nSel].nRange)
         setW("deg", "Connections:  " + gNet.aNodes[nSel].nDegree)
-        setW("hop1", joinList(uniqueSorted(gNet.aNodes[nSel].aHop1, nSel)))
-        setW("hop2", joinList(uniqueSorted(gNet.aNodes[nSel].aHop2, nSel)))
-        setW("hop3", joinList(uniqueSorted(gNet.aNodes[nSel].aHop3, nSel)))
+        for h = 1 to 3
+            if h = 1  aHops = uniqueSorted(gNet.aNodes[nSel].aHop1, nSel) ok
+            if h = 2  aHops = uniqueSorted(gNet.aNodes[nSel].aHop2, nSel) ok
+            if h = 3  aHops = uniqueSorted(gNet.aNodes[nSel].aHop3, nSel) ok
+            setW("hop" + h, joinListMax(aHops, 12))          # long lists are cut, the tooltip has all
+            getWidgetByName("hop" + h).setToolTip(joinList(aHops))
+        next
 
     func chipStyle cKind
         cBack = "#D1FAE5"  cText = "#047857"

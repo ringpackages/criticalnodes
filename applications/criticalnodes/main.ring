@@ -1,0 +1,82 @@
+/*
+    Critical Nodes Application  (Ring + RingQt) - dashboard design
+
+    Converted from the PWCT / Harbour (MiniGUI) program NETAPP.PRG
+    Original author : Mahmoud Samir Fayed
+
+    Run:   ring main.ring        (from this folder, the files are loaded relative to it)
+    RingPM: ringpm install criticalnodes ,  ringpm run criticalnodes
+    Test:  ring main.ring --shots <folder>   (opens the app, saves pictures, quits)
+*/
+
+load "guilib.ring"
+load "xlsxlib/xlsxlib.ring"
+load "network.ring"
+load "dbflib/dbflib.ring"
+load "helpers.ring"
+load "gui.ring"
+
+# --- application state (globals start with "g", see gui.ring) ---
+gNet   = new Network()
+gMain  = new MainWindow
+gAbout = new AboutDialog
+
+# start with a small demo network (same random network every time)
+srandom(59)
+gNet.randomLayout(16, 1000, 420, 175)
+
+cShotsDir = ""
+for x = 1 to len(sysargv)
+    if sysargv[x] = "--shots" and x < len(sysargv)
+        cShotsDir = sysargv[x+1]
+    ok
+next
+
+gApp = new qApp {
+    gMain.showWindow()
+    if cShotsDir != ""
+        selfTest(cShotsDir)
+    else
+        exec()
+    ok
+}
+
+# Visual self test: saves a picture of each state, then quits.
+func selfTest cDir
+    gApp.processEvents()
+    snap(gMain.getWindow(), cDir + "/1_main.png")
+    gMain.selectNode(5)
+    gApp.processEvents()
+    snap(gMain.getWindow(), cDir + "/2_selected.png")
+    gMain.showTab(1)
+    gApp.processEvents()
+    snap(gMain.getWindow(), cDir + "/3_connections.png")
+    gMain.showTab(0)
+
+    # edit a cell -> everything is analyzed again
+    gMain.editCell(2, 2, "700")
+    see "node 2 X after edit: " + gNet.aNodes[2].nX + " (expected 700)" + nl
+
+    # settings panel: generate 6 nodes
+    gMain.oNodes.setText("6")
+    gMain.generate()
+    see "nodes after generate: " + gNet.nodeCount() + " (expected 6)" + nl
+
+    # a known network : the 7 node sample
+    gNet.loadFromTXT(currentdir() + "/Networks/net1.txt")
+    gMain.syncFields()
+    gMain.selectNode(1)
+    gMain.analyzeAll()
+    gApp.processEvents()
+    snap(gMain.getWindow(), cDir + "/4_net1.png")
+
+    gAbout.showWindow()
+    gApp.processEvents()
+    snap(gAbout.getWindow(), cDir + "/5_about.png")
+    see "shots saved to " + cDir + nl
+    gMain.quit()
+
+func snap oWin, cFile
+    oRect = new qRect()
+    oRect.setRect(0, 0, oWin.width(), oWin.height())
+    oWin.grab(oRect).save(cFile, "PNG", 100)

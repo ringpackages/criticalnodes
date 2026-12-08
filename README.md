@@ -1,6 +1,7 @@
 # Critical Nodes Application
 
-Critical Nodes: a wireless-network analysis application for Ring (RingQt).
+Critical Nodes: a wireless-network analysis application written in the Ring programming language.
+
 It finds the nodes whose removal splits the network (critical nodes) and compares the
 exact global result with the 1-hop, 2-hop and 3-hop local rules.
 
